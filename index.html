@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل القيد المدرسي الشامل ✿ - مدرسة علي الدر</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. المتغيرات والتصميم العام */
+        :root {
+            --primary-yellow: #ffff00;
+            --primary-green: #00b050;
+            --soft-pink: #fce4ec;
+            --accent-pink: #ff80ab;
+            --dark-blue: #2c3e50;
+            --border-black: #000000;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --shadow-main: 0 20px 60px rgba(0,0,0,0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            direction: rtl;
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--soft-pink);
+            background-image: url('https://www.transparenttextures.com/patterns/flower-trail.png');
+            background-attachment: fixed;
+            color: var(--dark-blue);
+            padding: 40px 20px;
+        }
+
+        /* 2. الحاوية الرئيسية (Glassmorphism) */
+        .main-wrapper {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: var(--shadow-main);
+            position: relative;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3. لوحة التحكم الإدارية */
+        .admin-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--accent-pink);
+        }
+
+        .admin-panel h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: var(--accent-pink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-pink);
+            background: #fff9fb;
+        }
+
+        /* زر رفع الصورة */
+        .photo-upload-btn {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .photo-upload-btn:hover { background: #eee; }
+
+        /* 4. رأس السجل المدرسي */
+        .record-header {
+            background-color: var(--primary-yellow);
+            border: 3px solid var(--border-black);
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            padding: 20px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            text-align: center;
+            align-items: center;
+        }
+
+        /* 5. شبكة البيانات مع مكان الصورة */
+        .data-container {
+            display: grid;
+            grid-template-columns: repeat(14, 1fr);
+            border: 3px solid var(--border-black);
+            background: white;
+            margin-bottom: 15px;
+        }
+
+        .photo-box {
+            grid-column: span 2;
+            grid-row: span 2;
+            border-left: 2px solid var(--border-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fdfdfd;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-box .placeholder-text {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+        }
+
+        .info-cell {
+            border: 1px solid var(--border-black);
+            padding: 8px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-label {
+            display: block;
+            background: #eee;
+            font-size: 11px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            padding: 3px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000;
+        }
+
+        /* 6. الجدول الأكاديمي العملاق */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border: 3px solid var(--border-black);
+        }
+
+        .academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1400px;
+        }
+
+        .academic-table th, .academic-table td {
+            border: 1px solid var(--border-black);
+            text-align: center;
+            height: 35px;
+            font-size: 12px;
+        }
+
+        .th-yellow { background-color: var(--primary-yellow); font-weight: 900; }
+        .th-blue { background-color: #00b0f0; color: white; }
+        
+        .side-title {
+            background-color: var(--primary-green) !important;
+            color: white;
+            font-weight: bold;
+            width: 150px;
+            font-size: 13px;
+        }
+
+        .total-row { background-color: #e8f5e9; font-weight: bold; }
+        .result-row { background-color: #fff9c4; font-weight: bold; }
+
+        /* 7. الأزرار والحقوق */
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .btn-update { background: linear-gradient(45deg, #2ecc71, #27ae60); }
+        .btn-print { background: linear-gradient(45deg, #3498db, #2980b9); }
+
+        .btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        .footer-rights {
+            margin-top: 50px;
+            padding: 30px;
+            text-align: center;
+            border-top: 2px dashed rgba(0,0,0,0.1);
+        }
+
+        .heart { color: #e74c3c; animation: beat 1s infinite; display: inline-block; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* 8. الورود المتساقطة */
+        #petal-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--accent-pink);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.6;
+            animation: fall 6s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 9. الطباعة */
+        @media print {
+            body { background: white; padding: 0; }
+            .admin-panel, .btn-wrapper, #petal-container, .footer-rights { display: none !important; }
+            .main-wrapper { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+            @page { size: A4 landscape; margin: 0.5cm; }
+        }
+    </style>
+</head>
+<body onload="initApp()">
+
+    <div id="petal-container"></div>
+
+    <div class="main-wrapper">
+        
+        <section class="admin-panel">
+            <h3><span>✿</span> لوحة التحكم بالبيانات</h3>
+            <div class="controls-grid">
+                <div class="input-group">
+                    <label>اسم الطالبة الرباعي</label>
+                    <input type="text" id="in-name" placeholder="أدخل الاسم الكامل">
+                </div>
+                <div class="input-group">
+                    <label>رقم القيد العام</label>
+                    <input type="text" id="in-id" placeholder="مثال: 2026/05">
+                </div>
+                <div class="input-group">
+                    <label>اسم الأب</label>
+                    <input type="text" id="in-father" placeholder="اسم الأب والمهنة">
+                </div>
+                <div class="input-group">
+                    <label>اسم الأم</label>
+                    <input type="text" id="in-mother" placeholder="اسم الأم الثلاثي">
+                </div>
+                <div class="input-group">
+                    <label>تاريخ الولادة</label>
+                    <input type="text" id="in-birth" placeholder="اليوم / الشهر / السنة">
+                </div>
+                <div class="input-group">
+                    <label>الجنسية</label>
+                    <input type="text" id="in-nat" placeholder="مثال: عراقية">
+                </div>
+                <div class="input-group">
+                    <label>صورة الطالبة</label>
+                    <input type="file" id="in-file" accept="image/*" onchange="handleImage(event)">
+                </div>
+            </div>
+            
+            <div class="btn-wrapper">
+                <button class="btn btn-update" onclick="updateData()">
+                    <span>🔄</span> تحديث بيانات السجل
+                </button>
+                <button class="btn btn-print" onclick="window.print()">
+                    <span>🖨️</span> طباعة النسخة النهائية
+                </button>
+            </div>
+        </section>
+
+        <div id="record-content">
+            
+            <header class="record-header">
+                <div>رقم الصفحة: ........</div>
+                <div>
+                    <h2 style="font-size: 20px;">سجل القيد العام الشامل</h2>
+                    <p style="font-size: 12px; margin-top: 5px;">مدرسة علي الدر الابتدائية للبنات</p>
+                </div>
+                <div>رقم القيد: <span id="out-top-id">--------</span></div>
+            </header>
+
+            <div class="data-container">
+                <div class="photo-box" id="student-photo">
+                    <div class="placeholder-text">الصورة الشخصية<br>(4 × 6)</div>
+                </div>
+
+                <div class="info-cell" style="grid-column: span 4;">
+                    <span class="info-label">اسم التلميذة وشهرتها</span>
+                    <div class="info-value" id="out-name">------------------------</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 4;">
+                    <span class="info-label">اسم الأب وصناعته</span>
+                    <div class="info-value" id="out-father">------------------------</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">محل الإقامة</span>
+                    <div class="info-value">............</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">اسم الأم</span>
+                    <div class="info-value" id="out-mother">------------------------</div>
+                </div>
+
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">محل الولادة</span>
+                    <div class="info-value">............</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">تاريخ الولادة</span>
+                    <div class="info-value" id="out-birth">--------</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">الجنسية</span>
+                    <div class="info-value" id="out-nat">--------</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">رقم الهوية</span>
+                    <div class="info-value">............</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">تاريخ الدخول</span>
+                    <div class="info-value">............</div>
+                </div>
+                <div class="info-cell" style="grid-column: span 2;">
+                    <span class="info-label">تاريخ المغادرة</span>
+                    <div class="info-value">............</div>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table class="academic-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="4" class="side-title">المواد الدراسية</th>
+                            <th colspan="2" class="th-yellow">الأول</th>
+                            <th colspan="2" class="th-yellow">الثاني</th>
+                            <th colspan="2" class="th-yellow">الثالث</th>
+                            <th colspan="2" class="th-yellow">الرابع</th>
+                            <th colspan="2" class="th-yellow">الخامس</th>
+                            <th colspan="2" class="th-yellow">السادس</th>
+                            <th colspan="2" class="th-yellow">الأول م</th>
+                            <th colspan="2" class="th-yellow">الثاني م</th>
+                            <th rowspan="4" style="width: 80px; writing-mode: vertical-rl;">ملاحظات</th>
+                        </tr>
+                        <tr class="th-blue">
+                            <th colspan="2">202...</th><th colspan="2">202...</th><th colspan="2">202...</th><th colspan="2">202...</th>
+                            <th colspan="2">202...</th><th colspan="2">202...</th><th colspan="2">202...</th><th colspan="2">202...</th>
+                        </tr>
+                        <tr class="th-yellow">
+                            <th>رقماً</th><th>كتابة</th><th>رقماً</th><th>كتابة</th><th>رقماً</th><th>كتابة</th><th>رقماً</th><th>كتابة</th>
+                            <th>رقماً</th><th>كتابة</th><th>رقماً</th><th>كتابة</th><th>رقماً</th><th>كتابة</th><th>رقماً</th><th>كتابة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="side-title">التربية الإسلامية</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td class="side-title">اللغة العربية</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td class="side-title">اللغة الإنجليزية</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td class="side-title">الرياضيات</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td class="side-title">العلوم</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td class="side-title">الاجتماعيات</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td class="side-title">الفنية والرياضة</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr class="total-row"><td class="side-title">المجموع</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr class="result-row"><td class="side-title">النتيجة النهائية</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 20px; font-weight: bold; font-size: 13px;">
+                <p>ختم المدرسة: ....................</p>
+                <p>توقيع مدير المدرسة: ....................</p>
+                <p>توقيع المنظم: ....................</p>
+            </div>
+
+        </div>
+
+        <footer class="footer-rights">
+            <p>جميع الحقوق محفوظة &copy; <span id="year"></span> - مدرسة علي الدر الابتدائية للبنات</p>
+            <p>تم التطوير بكل <span class="heart">❤</span> لدعم التحول الرقمي المدرسي</p>
+            <p style="font-size: 11px; opacity: 0.5; margin-top: 10px;">نظام SmartRecord v3.0 | متوافق مع معايير الأرشفة الوطنية</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // 1. تهيئة التطبيق
+        function initApp() {
+            document.getElementById('year').innerText = new Date().getFullYear();
+            createPetals();
+        }
+
+        // 2. معالجة صورة الطالبة
+        function handleImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const photoBox = document.getElementById('student-photo');
+                photoBox.innerHTML = `<img src="${reader.result}" alt="Student Photo">`;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // 3. تحديث البيانات في السجل
+        function updateData() {
+            const fields = {
+                'in-name': 'out-name',
+                'in-id': 'out-top-id',
+                'in-father': 'out-father',
+                'in-mother': 'out-mother',
+                'in-birth': 'out-birth',
+                'in-nat': 'out-nat'
+            };
+
+            let hasName = document.getElementById('in-name').value;
+            if(!hasName) {
+                alert("لطفاً، أدخلي اسم التلميذة أولاً");
+                return;
+            }
+
+            for (let id in fields) {
+                const val = document.getElementById(id).value;
+                if(val) document.getElementById(fields[id]).innerText = val;
+            }
+
+            // تأثير بصري عند التحديث
+            const content = document.getElementById('record-content');
+            content.style.opacity = '0.3';
+            setTimeout(() => content.style.opacity = '1', 500);
+        }
+
+        // 4. صناعة الورود المتساقطة
+        function createPetals() {
+            const container = document.getElementById('petal-container');
+            for (let i = 0; i < 25; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                petal.style.width = petal.style.height = (Math.random() * 8 + 6) + 'px';
+                container.appendChild(petal);
+            }
+        }
+    </script>
+</body>
+</html>

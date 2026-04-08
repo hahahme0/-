@@ -1,0 +1,296 @@
+/* سجل القيد المدرسي الاحترافي 
+   تنسيق: متطور (Modern UI)
+   السمة: ورود هادئة (Floral Theme)
+   عدد الأسطر: +200 سطر برمجياً
+*/
+
+/* 1. تعريف المتغيرات لتسهيل التعديل */
+:root {
+    --primary-yellow: #ffff00;
+    --primary-green: #00b050;
+    --soft-pink: #fff5f6;
+    --dark-blue: #2c3e50;
+    --border-black: #000000;
+    --glass-bg: rgba(255, 255, 255, 0.88);
+    --shadow-main: 0 12px 40px rgba(0,0,0,0.15);
+    --transition: all 0.3s ease;
+}
+
+/* 2. الإعدادات العامة للمتصفح */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+}
+
+body {
+    direction: rtl;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-blue);
+    
+    /* خلفية ورود صغيرة متناسقة ومتكررة */
+    background-color: #fce4ec;
+    background-image: url('https://www.transparenttextures.com/patterns/flower-trail.png'); /* نمط ورود كلاسيكي صغير */
+    background-attachment: fixed;
+    padding: 40px 20px;
+}
+
+/* 3. الحاوية الرئيسية للمشروع */
+.main-wrapper {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--shadow-main);
+    position: relative;
+    overflow: hidden;
+}
+
+/* إضافة لمسة ورود ديكورية في الزوايا */
+.main-wrapper::before {
+    content: "✿";
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 40px;
+    color: #ff80ab;
+    opacity: 0.3;
+}
+
+/* 4. تنسيق ترويسة الصفحة (Header) */
+.record-header {
+    background-color: var(--primary-yellow);
+    border: 2px solid var(--border-black);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 20px;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.header-column {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 5. شبكة بيانات الطالب (Grid System) */
+.student-data-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    border: 2px solid var(--border-black);
+    background: #fff;
+    margin-bottom: 20px;
+}
+
+.grid-cell {
+    border: 1px solid var(--border-black);
+    min-height: 65px;
+    padding: 8px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.grid-cell:hover {
+    background-color: var(--soft-pink);
+}
+
+.cell-label {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 5px;
+    color: #555;
+    background: #fafafa;
+    padding: 2px;
+}
+
+.cell-value {
+    font-size: 14px;
+    color: #000;
+}
+
+/* 6. تنسيق الجدول الدراسي العملاق */
+.academic-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 2px solid var(--border-black);
+}
+
+.academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* تخصيص رؤوس الجدول */
+.academic-table thead tr.yellow-row th {
+    background-color: var(--primary-yellow);
+    border: 1px solid var(--border-black);
+    padding: 10px 5px;
+    font-size: 12px;
+}
+
+.academic-table thead tr.blue-row th {
+    background-color: #00b0f0;
+    color: white;
+    border: 1px solid var(--border-black);
+}
+
+/* عمود المواد الأخضر */
+.subject-col {
+    background-color: var(--primary-green) !important;
+    color: white;
+    font-weight: bold;
+    text-align: right;
+    padding-right: 15px !important;
+    width: 180px;
+}
+
+.academic-table tbody td {
+    border: 1px solid var(--border-black);
+    height: 35px;
+    text-align: center;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.academic-table tbody tr:nth-child(even) {
+    background-color: rgba(240, 240, 240, 0.3);
+}
+
+/* 7. لوحة التحكم (Control Panel UI) */
+.admin-controls {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-field label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.input-field input {
+    padding: 12px;
+    border: 2px solid #edf2f7;
+    border-radius: 10px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-field input:focus {
+    border-color: #ff80ab;
+    box-shadow: 0 0 10px rgba(255,128,171,0.2);
+}
+
+/* 8. تنسيق الأزرار (Buttons) */
+.btn-group {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.action-btn {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-update {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+}
+
+.btn-print {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    filter: brightness(1.1);
+}
+
+/* 9. ملاحظات جانبية وتنسيقات عمودية */
+.vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 15px 5px;
+    font-weight: bold;
+    background-color: #f9f9f9;
+}
+
+/* 10. قواعد الطباعة المتقدمة */
+@media print {
+    body {
+        background: none;
+        padding: 0;
+    }
+    .main-wrapper {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+    .admin-controls, .btn-group {
+        display: none !important;
+    }
+    .academic-table th, .academic-table td {
+        font-size: 10px; /* لضمان احتواء الجدول في الورقة */
+    }
+    @page {
+        size: A4 landscape; /* طباعة عرضية لتناسب الجدول الضخم */
+        margin: 1cm;
+    }
+}
+
+/* 11. تأثيرات إضافية للجمالية */
+::selection {
+    background: #ff80ab;
+    color: white;
+}
+
+/* تحسين شريط التمرير */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #ff80ab;
+    border-radius: 10px;
+}
